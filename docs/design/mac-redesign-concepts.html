@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bridg Mac App — Design Concepts</title>
+<style>
+  :root{
+    --brand-a:#2F8CFF; --brand-b:#5E5CE6;
+    --page:#F5F6F8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--page);
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    color:#1c1c1e;
+    padding:48px 24px 80px;
+  }
+  .wrap{max-width:880px; margin:0 auto;}
+  .kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#86868b; font-weight:600; margin-bottom:6px;}
+  h1{font-size:34px; font-weight:700; letter-spacing:-.02em; margin-bottom:8px;}
+  .lede{font-size:15px; color:#515154; max-width:620px; line-height:1.5; margin-bottom:40px;}
+
+  .concept{margin-bottom:72px;}
+  .concept-head{display:flex; align-items:baseline; gap:14px; margin-bottom:14px;}
+  .concept-badge{
+    width:34px;height:34px;border-radius:10px; display:flex;align-items:center;justify-content:center;
+    font-weight:700; font-size:15px; color:#fff; flex:none;
+  }
+  .concept-name{font-size:22px; font-weight:700; letter-spacing:-.01em;}
+  .concept-desc{font-size:13.5px; color:#6e6e73; margin-bottom:18px; line-height:1.5; max-width:640px;}
+
+  /* ---- generic mac window ---- */
+  .window{
+    border-radius:14px; overflow:hidden;
+    box-shadow:0 1px 2px rgba(0,0,0,.08), 0 24px 60px -18px rgba(20,25,60,.28);
+    font-size:13px;
+  }
+  .titlebar{
+    height:44px; display:flex; align-items:center; padding:0 14px; position:relative; flex:none;
+  }
+  .lights{display:flex; gap:8px;}
+  .light{width:12px;height:12px;border-radius:50%;}
+  .l-red{background:#ff5f57;} .l-yel{background:#febc2e;} .l-grn{background:#28c840;}
+  .title{position:absolute; left:0; right:0; text-align:center; font-weight:600; pointer-events:none;}
+  .win-body{display:flex; min-height:520px;}
+
+  /* ================= CONCEPT A — GLASS ================= */
+  .a .window{background:linear-gradient(160deg,#1b2130 0%, #14171f 55%, #101319 100%); color:#e8eaf0;}
+  .a .titlebar{background:rgba(255,255,255,.04); border-bottom:1px solid rgba(255,255,255,.07);}
+  .a .title{color:#aeb3c2; font-size:13px;}
+  .a .win-body{min-height:540px;}
+  .a .sidebar{
+    width:212px; flex:none; padding:14px 10px;
+    background:rgba(255,255,255,.045); border-right:1px solid rgba(255,255,255,.06);
+    backdrop-filter:blur(20px);
+  }
+  .a .side-label{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#6f7589; font-weight:600; margin:16px 10px 6px;}
+  .a .side-label:first-child{margin-top:2px;}
+  .a .nav{
+    display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px;
+    color:#b9bfce; font-weight:500; margin-bottom:2px;
+  }
+  .a .nav svg{width:16px;height:16px; flex:none; opacity:.9;}
+  .a .nav.active{background:linear-gradient(90deg, rgba(47,140,255,.28), rgba(94,92,230,.22)); color:#fff; box-shadow:inset 0 0 0 1px rgba(120,150,255,.25);}
+  .a .nav .count{margin-left:auto; font-size:11px; background:rgba(255,255,255,.1); padding:1px 7px; border-radius:20px; color:#c8cdd9;}
+  .a .main{flex:1; padding:20px 22px; overflow:hidden;}
+  .a .hero{
+    border-radius:14px; padding:18px 20px; color:#fff;
+    background:linear-gradient(120deg,#2F8CFF 0%, #5E5CE6 100%);
+    display:flex; align-items:center; gap:16px; margin-bottom:16px;
+    box-shadow:0 12px 30px -12px rgba(74,110,255,.55);
+  }
+  .a .hero .avatar{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2); display:flex;align-items:center;justify-content:center; font-size:22px; backdrop-filter:blur(6px);}
+  .a .hero .name{font-size:17px; font-weight:700;}
+  .a .hero .sub{font-size:12.5px; opacity:.85; margin-top:2px;}
+  .a .pill{margin-left:auto; background:rgba(255,255,255,.22); border-radius:20px; padding:5px 12px; font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px;}
+  .a .dot{width:7px;height:7px;border-radius:50%;background:#7CFFB2;}
+  .a .row2{display:flex; gap:12px; margin-bottom:16px;}
+  .a .card{
+    flex:1; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.07);
+    border-radius:12px; padding:14px 16px;
+  }
+  .a .card h4{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#8b91a5; font-weight:600; margin-bottom:8px;}
+  .a .big{font-size:24px; font-weight:700;}
+  .a .unit{font-size:12px; color:#9aa0b2; font-weight:500;}
+  .a .bar{height:5px; border-radius:4px; background:rgba(255,255,255,.12); margin-top:9px; overflow:hidden;}
+  .a .bar i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,#2F8CFF,#5E5CE6);}
+  .a .actions{display:flex; gap:10px; margin-bottom:16px;}
+  .a .btn{
+    flex:1; text-align:center; padding:10px 0; border-radius:10px; font-weight:600; font-size:13px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09); color:#dfe2ec;
+    display:flex; align-items:center; justify-content:center; gap:7px;
+  }
+  .a .btn.primary{background:linear-gradient(90deg,#2F8CFF,#5E5CE6); border:none; color:#fff;}
+  .a .list{display:flex; flex-direction:column;}
+  .a .item{display:flex; align-items:center; gap:11px; padding:9px 4px; border-bottom:1px solid rgba(255,255,255,.055); font-size:13px;}
+  .a .item:last-child{border-bottom:none;}
+  .a .ico{width:30px;height:30px;border-radius:8px; background:rgba(255,255,255,.08); display:flex;align-items:center;justify-content:center; flex:none;}
+  .a .meta{margin-left:auto; font-size:11.5px; color:#7f8598; flex:none;}
+  .a .msg2{color:#8b91a5; font-size:12px; margin-top:1px;}
+
+  /* ================= CONCEPT B — MONO ================= */
+  .b .window{background:#ffffff; color:#1d1d1f; border:1px solid #e6e6e9;}
+  .b .titlebar{background:#fbfbfc; border-bottom:1px solid #ececef;}
+  .b .title{color:#8e8e93; font-size:12.5px;}
+  .b .win-body{min-height:540px;}
+  .b .rail{width:64px; flex:none; background:#fafafb; border-right:1px solid #ececef; display:flex; flex-direction:column; align-items:center; padding:14px 0; gap:6px;}
+  .b .ricon{width:40px;height:40px;border-radius:10px; display:flex;align-items:center;justify-content:center; color:#8e8e93;}
+  .b .ricon.active{background:#2F8CFF; color:#fff; box-shadow:0 6px 14px -6px rgba(47,140,255,.6);}
+  .b .sidebar{width:196px; flex:none; padding:16px 12px; background:#fff; border-right:1px solid #ececef;}
+  .b .side-label{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#a3a3a8; font-weight:600; margin:16px 10px 6px;}
+  .b .nav{display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:8px; color:#515154; font-weight:500; margin-bottom:2px;}
+  .b .nav svg{width:15px;height:15px; opacity:.75;}
+  .b .nav.active{color:#1d1d1f; font-weight:600; background:#f0f6ff;}
+  .b .nav.active svg{opacity:1; color:#2F8CFF;}
+  .b .nav .count{margin-left:auto; font-size:11px; color:#8e8e93; background:#f2f2f4; padding:1px 7px; border-radius:20px;}
+  .b .main{flex:1; padding:22px 24px; background:#fff;}
+  .b .pagehead{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px;}
+  .b h3{font-size:19px; font-weight:700; letter-spacing:-.01em;}
+  .b .pagehead .sub{font-size:12.5px; color:#8e8e93; margin-top:3px;}
+  .b .linkbtn{font-size:12.5px; font-weight:600; color:#2F8CFF;}
+  .b .statuscard{border:1px solid #e8e8ec; border-radius:12px; padding:16px 18px; display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  .b .statuscard .avatar{width:46px;height:46px;border-radius:50%; background:linear-gradient(135deg,#2F8CFF,#5E5CE6); color:#fff; display:flex;align-items:center;justify-content:center; font-size:19px;}
+  .b .statuscard .name{font-weight:600; font-size:14px;}
+  .b .statuscard .sub{font-size:12px; color:#8e8e93; margin-top:2px;}
+  .b .badge{margin-left:auto; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#1d8a4b; background:#e9f7ef; border-radius:20px; padding:4px 11px;}
+  .b .badge .dot{width:7px;height:7px;border-radius:50%;background:#28c840;}
+  .b .grid{display:flex; gap:12px; margin-bottom:14px;}
+  .b .stat{flex:1; border:1px solid #e8e8ec; border-radius:12px; padding:13px 15px;}
+  .b .stat h5{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#a3a3a8; font-weight:600; margin-bottom:6px;}
+  .b .stat .v{font-size:20px; font-weight:700; letter-spacing:-.01em;}
+  .b .stat .v span{font-size:12px; color:#8e8e93; font-weight:500;}
+  .b .mini{height:4px; background:#efeff2; border-radius:3px; margin-top:9px;}
+  .b .mini i{display:block;height:100%;border-radius:3px;background:#2F8CFF;}
+  .b .sect{font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:#a3a3a8; font-weight:600; margin:16px 0 8px;}
+  .b .rows{border:1px solid #e8e8ec; border-radius:12px; overflow:hidden;}
+  .b .r{display:flex; align-items:center; gap:11px; padding:10px 14px; border-bottom:1px solid #f0f0f3; font-size:13px;}
+  .b .r:last-child{border-bottom:none;}
+  .b .r .ico{width:30px;height:30px;border-radius:8px;background:#f4f4f6; display:flex;align-items:center;justify-content:center; color:#6e6e73; flex:none;}
+  .b .r .meta{margin-left:auto; font-size:11.5px; color:#a3a3a8; flex:none;}
+  .b .cta{display:flex; gap:10px; margin-top:16px;}
+  .b .btn{flex:1; text-align:center; padding:9px 0; border-radius:9px; font-weight:600; font-size:13px; border:1px solid #e2e2e6; color:#3a3a3c; background:#fff;}
+  .b .btn.primary{background:#1d1d1f; color:#fff; border-color:#1d1d1f;}
+
+  /* ================= CONCEPT C — VIVID ================= */
+  .c .window{background:#0b0d13; color:#eceef4;}
+  .c .titlebar{background:#0e1017; border-bottom:1px solid rgba(255,255,255,.07);}
+  .c .title{color:#8f93a5; font-size:12.5px;}
+  .c .win-body{min-height:540px;}
+  .c .sidebar{width:210px; flex:none; padding:16px 12px; border-right:1px solid rgba(255,255,255,.06);}
+  .c .brand{display:flex; align-items:center; gap:9px; padding:4px 8px 14px;}
+  .c .logo{width:26px;height:26px;border-radius:7px; background:linear-gradient(135deg,#2F8CFF,#5E5CE6); display:flex;align-items:center;justify-content:center;}
+  .c .brand b{font-size:14px; letter-spacing:-.01em;}
+  .c .side-label{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#5d6175; font-weight:700; margin:14px 10px 6px;}
+  .c .nav{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:9px; color:#9aa0b4; font-weight:500; margin-bottom:2px;}
+  .c .nav svg{width:16px;height:16px;}
+  .c .nav.active{color:#fff; background:rgba(255,255,255,.06);}
+  .c .nav.active::before{content:""; width:3px; height:16px; border-radius:3px; background:linear-gradient(#2F8CFF,#5E5CE6); margin-left:-10px; margin-right:3px;}
+  .c .nav .count{margin-left:auto; font-size:10.5px; font-weight:700; color:#fff; background:linear-gradient(90deg,#2F8CFF,#5E5CE6); padding:1px 7px; border-radius:20px;}
+  .c .main{flex:1; padding:20px 22px;}
+  .c .banner{
+    border-radius:16px; padding:20px; margin-bottom:16px; position:relative; overflow:hidden;
+    background:linear-gradient(120deg, #232a5e 0%, #1b2140 45%, #171a2e 100%);
+    border:1px solid rgba(120,130,255,.25);
+  }
+  .c .banner::after{content:""; position:absolute; width:280px;height:280px; right:-90px; top:-140px; border-radius:50%;
+    background:radial-gradient(circle, rgba(94,92,230,.5), rgba(47,140,255,.12) 60%, transparent 70%);}
+  .c .brow{display:flex; align-items:center; gap:13px; position:relative;}
+  .c .avatar{width:50px;height:50px;border-radius:16px; background:linear-gradient(135deg,#2F8CFF,#5E5CE6); display:flex;align-items:center;justify-content:center; font-size:21px; box-shadow:0 10px 24px -8px rgba(64,110,255,.6);}
+  .c .bname{font-size:18px; font-weight:700;}
+  .c .bsub{font-size:12.5px; color:#a7adc4; margin-top:2px;}
+  .c .live{margin-left:auto; display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:#8affc1; background:rgba(40,200,120,.12); border:1px solid rgba(40,200,120,.3); padding:5px 12px; border-radius:20px; position:relative;}
+  .c .live .dot{width:8px;height:8px;border-radius:50%; background:#28c840; box-shadow:0 0 10px #28c840;}
+  .c .tiles{display:flex; gap:12px; margin-bottom:14px; position:relative;}
+  .c .tile{flex:1; border-radius:14px; padding:14px 15px; background:#12141d; border:1px solid rgba(255,255,255,.07);}
+  .c .tile .tl{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#8f94ab; margin-bottom:9px;}
+  .c .tile .ic{width:26px;height:26px;border-radius:8px; display:flex;align-items:center;justify-content:center;}
+  .c .ic.b{background:rgba(47,140,255,.18); color:#5aa9ff;}
+  .c .ic.p{background:rgba(94,92,230,.2); color:#a5a3ff;}
+  .c .ic.g{background:rgba(40,200,120,.15); color:#5fe39a;}
+  .c .ic.o{background:rgba(255,159,10,.15); color:#ffbe5c;}
+  .c .tv{font-size:22px; font-weight:700;}
+  .c .tv span{font-size:12px; color:#7f8598; font-weight:500;}
+  .c .track{height:5px; border-radius:4px; background:rgba(255,255,255,.08); margin-top:10px;}
+  .c .track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2F8CFF,#5E5CE6);}
+  .c .feat{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .c .f{border-radius:14px; padding:14px 15px; background:#12141d; border:1px solid rgba(255,255,255,.07); display:flex; gap:11px; align-items:flex-start;}
+  .c .f .ic{width:32px;height:32px;border-radius:9px; display:flex;align-items:center;justify-content:center; flex:none;}
+  .c .f b{font-size:13.5px; display:block; margin-bottom:2px;}
+  .c .f span{font-size:12px; color:#8f94ab; line-height:1.4; display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Bridg · macOS app redesign</div>
+  <h1>Three modern directions</h1>
+  <p class="lede">Same feature set — Home / Connection &amp; Devices / Screen Mirror / Notifications / Clipboard / File Transfer / Settings — reimagined three ways. Pick a direction and I'll build it in SwiftUI.</p>
+
+  <!-- ============ A ============ -->
+  <div class="concept a">
+    <div class="concept-head">
+      <div class="concept-badge" style="background:linear-gradient(135deg,#2F8CFF,#5E5CE6)">A</div>
+      <div class="concept-name">Glass</div>
+    </div>
+    <p class="concept-desc">Dark, frosted macOS-native feel. Translucent sidebar, one glowing gradient hero for your phone, soft cards, hairline borders. Cozy and premium — closest to modern Apple system apps.</p>
+    <div class="window">
+      <div class="titlebar"><div class="lights"><div class="light l-red"></div><div class="light l-yel"></div><div class="light l-grn"></div></div><div class="title">Bridg</div></div>
+      <div class="win-body">
+        <div class="sidebar">
+          <div class="side-label">Overview</div>
+          <div class="nav active"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 1.5 7v7.5h5V10h3v4.5h5V7L8 1.5z"/></svg>Home</div>
+          <div class="side-label">Connection</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 0 1 4.2 10.3l-1-1A4.6 4.6 0 1 0 3.4 8H1.9A6 6 0 0 1 8 2zm6 6a6 6 0 0 1-1.8 4.3l-1-1A4.6 4.6 0 0 0 12.6 8h1.4zM8 5.5 10.5 8 8 10.5 5.5 8 8 5.5z"/></svg>Connected</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4v-2h3.5V6h-9v5H7v2H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M7 10h2v5H7z"/></svg>Devices <span class="count">1</span></div>
+          <div class="side-label">Features</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 4h10v8H1zM12.5 6H15v4h-2.5z"/></svg>Screen Mirror</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.7 14 4v4.2c0 3.1-2.4 5.4-6 6.4-3.6-1-6-3.3-6-6.4V4l6-2.3z"/></svg>Notifications <span class="count">4</span></div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 1h8v2H4zM3 4h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3v2H6v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>Clipboard</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.75 3v4.2l3 1.8-.75 1.25L7 9.3V4h1.75z"/></svg>File Transfer</div>
+          <div class="side-label">Settings</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm6 3-1.8 1.1.3 2.1-2 .6-1 1.9-2.1-.6-2.1.6-1-1.9-2-.6.3-2.1L1 8l1.8-1.1-.3-2.1 2-.6 1-1.9 2.1.6L9.7 2.3l1 1.9 2 .6-.3 2.1L14 8z"/></svg>Settings</div>
+        </div>
+        <div class="main">
+          <div class="hero">
+            <div class="avatar">📱</div>
+            <div>
+              <div class="name">Pixel 8 Pro</div>
+              <div class="sub">Pixel 8 Pro · Android 15 · Wi-Fi · E2E encrypted</div>
+            </div>
+            <div class="pill"><span class="dot"></span>Connected</div>
+          </div>
+          <div class="row2">
+            <div class="card"><h4>Battery</h4><div class="big">82<span class="unit"> %</span></div><div class="bar"><i style="width:82%"></i></div></div>
+            <div class="card"><h4>Mirror latency</h4><div class="big">18<span class="unit"> ms</span></div><div class="bar"><i style="width:22%"></i></div></div>
+            <div class="card"><h4>Transfer queue</h4><div class="big">2<span class="unit"> files</span></div><div class="bar"><i style="width:45%"></i></div></div>
+          </div>
+          <div class="actions">
+            <div class="btn primary">🪞 Start Mirror</div>
+            <div class="btn">🔔 Ring Phone</div>
+            <div class="btn">📞 Dialer</div>
+            <div class="btn">🔗 Send Link</div>
+          </div>
+          <div class="card" style="padding:8px 14px 4px">
+            <div class="list">
+              <div class="item"><div class="ico">💬</div><div>WhatsApp<div class="msg2">Ravi: sending the deck tonight 🙌</div></div><div class="meta">2m</div></div>
+              <div class="item"><div class="ico">📥</div><div>File received<div class="msg2">presentation-v2.pdf · 4.2 MB · verified</div></div><div class="meta">9m</div></div>
+              <div class="item"><div class="ico">📦</div><div>Transfer in progress<div class="msg2">video-cut.mp4 · 62% · 1.8 MB/s</div></div><div class="meta">now</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ B ============ -->
+  <div class="concept b">
+    <div class="concept-head">
+      <div class="concept-badge" style="background:#1d1d1f">B</div>
+      <div class="concept-name">Mono</div>
+    </div>
+    <p class="concept-desc">Light, calm and minimal. Icon rail + clean sidebar, hairline cards, one blue accent, quiet typography. Looks sharp in daylight and stays out of the way — most "native Mac utility" of the three.</p>
+    <div class="window">
+      <div class="titlebar"><div class="lights"><div class="light l-red"></div><div class="light l-yel"></div><div class="light l-grn"></div></div><div class="title">Bridg</div></div>
+      <div class="win-body">
+        <div class="rail">
+          <div class="ricon active"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 1.5 7v7.5h5V10h3v4.5h5V7L8 1.5z"/></svg></div>
+          <div class="ricon"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4v-2h3.5V6h-9v5H7v2H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg></div>
+          <div class="ricon"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M1 4h10v8H1zM12.5 6H15v4h-2.5z"/></svg></div>
+          <div class="ricon"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.7 14 4v4.2c0 3.1-2.4 5.4-6 6.4-3.6-1-6-3.3-6-6.4V4l6-2.3z"/></svg></div>
+          <div class="ricon"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.75 3v4.2l3 1.8-.75 1.25L7 9.3V4h1.75z"/></svg></div>
+          <div style="flex:1"></div>
+          <div class="ricon"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm6 3-1.8 1.1.3 2.1-2 .6-1 1.9-2.1-.6-2.1.6-1-1.9-2-.6.3-2.1L1 8l1.8-1.1-.3-2.1 2-.6 1-1.9 2.1.6L9.7 2.3l1 1.9 2 .6-.3 2.1L14 8z"/></svg></div>
+        </div>
+        <div class="sidebar">
+          <div class="side-label">Connection</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 0 1 4.2 10.3l-1-1A4.6 4.6 0 1 0 3.4 8H1.9A6 6 0 0 1 8 2z"/></svg>Connection</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H7v-2h6.5V6h-9v5H7v2H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>Devices <span class="count">1</span></div>
+          <div class="side-label">Features</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.7 14 4v4.2c0 3.1-2.4 5.4-6 6.4-3.6-1-6-3.3-6-6.4V4l6-2.3z"/></svg>Notifications <span class="count">4</span></div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 1h8v2H4zM3 4h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3v2H6v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>Clipboard</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.75 3v4.2l3 1.8-.75 1.25L7 9.3V4h1.75z"/></svg>File Transfer</div>
+        </div>
+        <div class="main">
+          <div class="pagehead">
+            <div><h3>Home</h3><div class="sub">Your phone at a glance</div></div>
+            <div class="linkbtn">Pair new device →</div>
+          </div>
+          <div class="statuscard">
+            <div class="avatar">P</div>
+            <div><div class="name">Pixel 8 Pro</div><div class="sub">Android 15 · Wi-Fi Direct · E2E encrypted</div></div>
+            <div class="badge"><span class="dot"></span>Connected</div>
+          </div>
+          <div class="grid">
+            <div class="stat"><h5>Battery</h5><div class="v">82<span> % · charging</span></div><div class="mini"><i style="width:82%"></i></div></div>
+            <div class="stat"><h5>Latency</h5><div class="v">18<span> ms mirror</span></div><div class="mini"><i style="width:20%"></i></div></div>
+            <div class="stat"><h5>Copied items</h5><div class="v">12<span> today</span></div><div class="mini"><i style="width:55%"></i></div></div>
+          </div>
+          <div class="sect">Recent activity</div>
+          <div class="rows">
+            <div class="r"><div class="ico">💬</div><div>WhatsApp — "sending the deck tonight 🙌"</div><div class="meta">2m ago</div></div>
+            <div class="r"><div class="ico">📄</div><div>Received presentation-v2.pdf · 4.2 MB</div><div class="meta">9m ago</div></div>
+            <div class="r"><div class="ico">📋</div><div>Clipboard synced from phone</div><div class="meta">14m ago</div></div>
+            <div class="r"><div class="ico">🔗</div><div>Opened figma.com/link on phone</div><div class="meta">31m ago</div></div>
+          </div>
+          <div class="cta">
+            <div class="btn primary">Start Mirror</div>
+            <div class="btn">Ring Phone</div>
+            <div class="btn">Send Link</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ C ============ -->
+  <div class="concept c">
+    <div class="concept-head">
+      <div class="concept-badge" style="background:linear-gradient(135deg,#5E5CE6,#b143ff)">C</div>
+      <div class="concept-name">Vivid</div>
+    </div>
+    <p class="concept-desc">Deep dark with neon accents — glowing status banner, colorful stat tiles, a feature grid that puts every capability one click away. The boldest and most "product" looking of the three.</p>
+    <div class="window">
+      <div class="titlebar"><div class="lights"><div class="light l-red"></div><div class="light l-yel"></div><div class="light l-grn"></div></div><div class="title">Bridg</div></div>
+      <div class="win-body">
+        <div class="sidebar">
+          <div class="brand"><div class="logo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 16 Q12 3 20 16"/><path d="M3 16 H21"/></svg></div><b>Bridg</b></div>
+          <div class="side-label">Overview</div>
+          <div class="nav active"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5 1.5 7v7.5h5V10h3v4.5h5V7L8 1.5z"/></svg>Home</div>
+          <div class="side-label">Connection</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 0 1 4.2 10.3l-1-1A4.6 4.6 0 1 0 3.4 8H1.9A6 6 0 0 1 8 2z"/></svg>Connection</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4v-2h3.5V6h-9v5H7v2H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>Devices <span class="count">1</span></div>
+          <div class="side-label">Features</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 4h10v8H1zM12.5 6H15v4h-2.5z"/></svg>Screen Mirror</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.7 14 4v4.2c0 3.1-2.4 5.4-6 6.4-3.6-1-6-3.3-6-6.4V4l6-2.3z"/></svg>Notifications</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 1h8v2H4zM3 4h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3v2H6v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>Clipboard</div>
+          <div class="nav"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.75 3v4.2l3 1.8-.75 1.25L7 9.3V4h1.75z"/></svg>File Transfer</div>
+        </div>
+        <div class="main">
+          <div class="banner">
+            <div class="brow">
+              <div class="avatar">📱</div>
+              <div><div class="bname">Pixel 8 Pro</div><div class="bsub">Android 15 · Wi-Fi · Encrypted · paired since Sep</div></div>
+              <div class="live"><span class="dot"></span>LIVE</div>
+            </div>
+          </div>
+          <div class="tiles">
+            <div class="tile"><div class="tl"><div class="ic b">🔋</div>Battery</div><div class="tv">82<span> % charging</span></div><div class="track"><i style="width:82%"></i></div></div>
+            <div class="tile"><div class="tl"><div class="ic p">⚡</div>Latency</div><div class="tv">18<span> ms</span></div><div class="track"><i style="width:20%"></i></div></div>
+            <div class="tile"><div class="tl"><div class="ic g">⇅</div>Transfers</div><div class="tv">2<span> active · 1.8 MB/s</span></div><div class="track"><i style="width:45%"></i></div></div>
+            <div class="tile"><div class="tl"><div class="ic o">🔔</div>Notifications</div><div class="tv">4<span> new</span></div><div class="track"><i style="width:35%"></i></div></div>
+          </div>
+          <div class="feat">
+            <div class="f"><div class="ic b">🪞</div><div><b>Screen Mirror</b><span>Live phone screen · tap &amp; type from Mac</span></div></div>
+            <div class="f"><div class="ic p">📞</div><div><b>Calls &amp; Dialer</b><span>Answer or dial from the menu bar</span></div></div>
+            <div class="f"><div class="ic g">📋</div><div><b>Clipboard Sync</b><span>Copy here, paste there</span></div></div>
+            <div class="f"><div class="ic o">🔗</div><div><b>Send Link / Ring</b><span>Push links, find a silenced phone</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
