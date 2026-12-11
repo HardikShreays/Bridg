@@ -8,7 +8,7 @@ Built on proven capture approaches (inspired by scrcpy) with a custom protobuf-b
 
 ## Features
 
-- **Pairing**: One-time QR code pairing with X25519 key exchange, auto-reconnect
+- **Pairing**: One-time QR code pairing with X25519 key exchange, auto-reconnect — and phones with no camera can pair by typing or pasting the pairing code shown under the QR
 - **Several computers, several phones**: One phone stays connected to a Mac and a Windows PC at once, and a computer takes several phones at once; notifications and clipboard reach all of them, and a copy on one device can be pasted on another
 - **Devices**: Every app shows the whole ecosystem: this device, its links, and the devices those report (platform, OS, model, app version, battery)
 - **File Transfer**: Drag files onto the app window or use Finder's right-click Share menu (Bridg appears there via a share extension); SHA-256 verified

@@ -33,6 +33,51 @@
         android:textStyle="bold"
         android:letterSpacing="-0.02" />
 
+    <!-- Manual fallback: devices with no camera (dumb phones, handheld
+         consoles) cannot scan, so they paste the payload instead. The Mac
+         shows the same string under its QR code and offers a Copy button. -->
+    <LinearLayout
+        android:id="@+id/manualEntry"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="132dp"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/manualPayload"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/pairing_manual_hint"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions|textVisiblePassword"
+            android:maxLines="4"
+            android:textColor="@color/white"
+            android:textColorHint="#80FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/manualPairButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/pairing_manual_button" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/manualToggle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:padding="12dp"
+        android:text="@string/pairing_manual_toggle"
+        android:textColor="#CCFFFFFF"
+        android:textSize="14sp" />
+
     <TextView
         android:id="@+id/statusText"
         android:layout_width="wrap_content"

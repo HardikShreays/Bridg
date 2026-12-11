@@ -39,7 +39,7 @@ cat > "$APPEX/Contents/Info.plist" <<'PLIST'
     <key>CFBundleExecutable</key><string>BridgShareExtension</string>
     <key>CFBundlePackageType</key><string>XPC!</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleShortVersionString</key><string>0.6.1</string>
+    <key>CFBundleShortVersionString</key><string>0.7.0</string>
     <key>CFBundleVersion</key><string>11</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
@@ -78,7 +78,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>CFBundleExecutable</key><string>Bridg</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
-    <key>CFBundleShortVersionString</key><string>0.6.1</string>
+    <key>CFBundleShortVersionString</key><string>0.7.0</string>
     <key>CFBundleVersion</key><string>11</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
 

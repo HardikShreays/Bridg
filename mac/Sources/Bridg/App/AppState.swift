@@ -34,6 +34,9 @@ final class AppState: ObservableObject {
 
     /// QR image shown while pairing, plus the token the phone must echo back.
     @Published var pairingQRCode: NSImage?
+    /// The raw payload encoded in that QR. Phones with no camera cannot scan,
+    /// so they can pair by typing or pasting this same string instead.
+    @Published var pairingContent: String?
 
     private let keychainManager = KeychainManager()
     private let pairingManager = PairingManager()
@@ -177,12 +180,15 @@ final class AppState: ObservableObject {
     func startPairing() {
         let token = pairingManager.generatePairingToken()
         connectionManager.beginPairing(token: token)
-        pairingQRCode = pairingManager.generateQRCode(from: pairingManager.createQrContent(token: token))
+        let content = pairingManager.createQrContent(token: token)
+        pairingContent = content
+        pairingQRCode = pairingManager.generateQRCode(from: content)
     }
 
     func cancelPairing() {
         connectionManager.beginPairing(token: SharedSecretKDF.randomSalt().base64EncodedString())
         pairingQRCode = nil
+        pairingContent = nil
     }
 
     func unpair(_ id: String) {
@@ -537,6 +543,7 @@ final class AppState: ObservableObject {
                 }
                 self.selectedPhoneID = device.id
                 self.pairingQRCode = nil
+                self.pairingContent = nil
             }
         }
 

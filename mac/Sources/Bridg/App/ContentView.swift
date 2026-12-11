@@ -698,6 +698,7 @@ struct PhonePicker: View {
 struct PairingQRView: View {
     @EnvironmentObject var appState: AppState
     let qr: NSImage
+    @State private var copied = false
 
     var body: some View {
         VStack(spacing: 8) {
@@ -709,6 +710,34 @@ struct PairingQRView: View {
             Text("Open Bridg on your phone and tap \"Pair a new computer\"")
                 .font(.callout)
                 .foregroundColor(.secondary)
+
+            // Cameraless phones and handheld consoles cannot scan; the pairing
+            // payload is plain text, so they can type or paste it instead.
+            if let content = appState.pairingContent {
+                VStack(spacing: 6) {
+                    Text("No camera on your phone? Pair manually instead")
+                        .font(.callout.weight(.medium))
+                    Text(content)
+                        .font(.system(size: 10, design: .monospaced))
+                        .foregroundColor(.secondary)
+                        .textSelection(.enabled)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                    Button(copied ? "Copied" : "Copy Pairing Code") {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(content, forType: .string)
+                        copied = true
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                            copied = false
+                        }
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                }
+                .padding(.top, 4)
+            }
+
             if appState.hasPairedDevice {
                 Button("Cancel") { appState.cancelPairing() }
             }

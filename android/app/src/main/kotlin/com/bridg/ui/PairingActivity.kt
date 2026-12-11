@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Base64
 import android.util.Log
+import android.view.View
+import androidx.core.view.isVisible
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
@@ -13,6 +15,7 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
+import com.bridg.R
 import com.bridg.databinding.ActivityPairingBinding
 import com.bridg.pairing.KeyManager
 import com.bridg.pairing.PairingManager
@@ -26,6 +29,8 @@ import java.util.concurrent.Executors
 
 /**
  * Scans the QR code displayed by the Mac and hands the result to BridgService.
+ * Cameraless devices (dumb phones, handheld consoles) can instead type or
+ * paste the pairing payload shown under the Mac's QR code.
  *
  * This screen previously only drew the pairing payload on a bitmap as plain
  * text, which no scanner could ever read, and the camera path was a stub.
@@ -49,6 +54,7 @@ class PairingActivity : AppCompatActivity() {
         if (granted) startCamera()
         else {
             binding.statusText.text = "Camera permission is required to scan the QR code"
+            showManualEntry()
         }
     }
 
@@ -60,6 +66,23 @@ class PairingActivity : AppCompatActivity() {
         pairingManager = PairingManager(KeyManager(this))
         cameraExecutor = Executors.newSingleThreadExecutor()
 
+        binding.manualToggle.setOnClickListener {
+            binding.manualEntry.visibility =
+                if (binding.manualEntry.isVisible) View.GONE else View.VISIBLE
+        }
+        binding.manualPairButton.setOnClickListener {
+            // Typing or pasting can carry whitespace the QR never would.
+            val payload = binding.manualPayload.text?.toString()?.trim().orEmpty()
+            if (payload.isNotEmpty()) handlePairingPayload(payload)
+        }
+
+        // A device with no camera (dumb phones, handheld consoles) cannot scan
+        // at all, so lead with the manual entry instead of a dead viewfinder.
+        if (!packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
+            showManualEntry()
+            binding.statusText.text = getString(R.string.pairing_manual_toggle)
+        }
+
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
             == PackageManager.PERMISSION_GRANTED
         ) {
@@ -67,6 +90,11 @@ class PairingActivity : AppCompatActivity() {
         } else {
             requestCamera.launch(Manifest.permission.CAMERA)
         }
+    }
+
+    private fun showManualEntry() {
+        binding.manualEntry.visibility = View.VISIBLE
+        binding.manualPayload.requestFocus()
     }
 
     override fun onDestroy() {
@@ -115,12 +143,13 @@ class PairingActivity : AppCompatActivity() {
             .addOnCompleteListener { proxy.close() }
     }
 
-    private fun onScanned(content: String) {
+    /** One handler for both the camera scan and the manual paste. */
+    private fun handlePairingPayload(content: String) {
         if (handled) return
 
         val qrData = pairingManager.parseQrContent(content)
         if (qrData == null) {
-            runOnUiThread { binding.statusText.text = "That is not a Bridg QR code" }
+            runOnUiThread { binding.statusText.text = getString(R.string.pairing_manual_invalid) }
             return
         }
         handled = true
@@ -138,6 +167,8 @@ class PairingActivity : AppCompatActivity() {
             finish()
         }
     }
+
+    private fun onScanned(content: String) = handlePairingPayload(content)
 
     companion object {
         private const val TAG = "PairingActivity"
